@@ -4,6 +4,7 @@
   "description": "",
   "main": "server.js",
   "scripts": {
+    "build": "node build.js",
     "test": "node --test",
     "start": "node server.js"
   },
@@ -11,6 +12,13 @@
   "author": "",
   "type": "module",
   "dependencies": {
+    "@noble/post-quantum": "^0.8.0",
+    "crypto-js": "^4.2.0",
+    "mqtt": "^5.18.0",
     "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3"
   }
 }

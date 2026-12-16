@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: cipherlane
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
