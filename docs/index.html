@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' ws://127.0.0.1:8787; object-src 'none'; base-uri 'none'"
+    />
+    <title>Cipherlane · Cryptography lab</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <strong class="logo"
+          ><svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="11" fill="#007564" />
+            <path
+              d="M26 12 18 7 8 13v10l10 6 8-5M22 16l-4-2-4 2v4l4 2 4-2"
+              fill="none"
+              stroke="#bcffda"
+              stroke-width="3"
+            /></svg
+          >Cipherlane</strong
+        >
+        <nav>
+          <button class="active">Secure channel</button
+          ><button>Classical lab</button><button>Benchmarks</button>
+        </nav>
+        <a href="https://github.com/vishalydv3406-rgb/cipherlane">Source ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section>
+        <div class="heading">
+          <h1>Secure channel</h1>
+          <button id="reset">↻ &nbsp; New session</button>
+        </div>
+        <div class="hero">
+          <div>
+            <small id="state">GENERATING KEYS</small>
+            <h2 id="route">Alice to Bob</h2>
+            <p id="context">
+              Two identities in this browser. Keys expire on refresh.
+            </p>
+          </div>
+          <svg id="wave" viewBox="0 0 500 150" aria-hidden="true"></svg>
+        </div>
+        <div class="controls">
+          <select id="transport" aria-label="Channel type">
+            <option>Local simulation</option>
+            <option>Two tabs</option>
+            <option>Manual exchange</option>
+          </select>
+          <select id="mode" aria-label="Key establishment">
+            <option value="ECDH">ECDH + AES-GCM</option>
+            <option value="RSA">RSA-OAEP + AES-GCM</option>
+          </select>
+          <button id="keys">View identities</button>
+        </div>
+        <div id="exchange" class="card" hidden>
+          <h2>Pair with a peer</h2>
+          <p>
+            Exchange public cards and compare full fingerprints over a trusted
+            channel before sending. Keep both pages open.
+          </p>
+          <button id="copyCard">Copy my public card</button>
+          <textarea
+            id="peer"
+            placeholder="Paste their public card"
+            aria-label="Peer public card"
+          ></textarea
+          ><button id="pair">Use this card</button>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h2>Message <span class="badge" id="sender">ALICE</span></h2>
+            <textarea
+              id="message"
+              aria-label="Plaintext"
+              maxlength="8000"
+              placeholder="Write a message…"
+            >
+Meet me at the library at 4 PM.</textarea
+            >
+            <div class="row">
+              <span id="count"></span><button id="switch">Swap sender ⇄</button>
+            </div>
+            <button class="primary" id="send" disabled>
+              Encrypt &amp; send &nbsp; →
+            </button>
+            <div class="divider"></div>
+            <h2>Inbox <span class="badge" id="receiver">BOB</span></h2>
+            <p id="received" aria-live="polite">
+              Decrypted messages will appear here.
+            </p>
+            <textarea
+              id="incoming"
+              hidden
+              placeholder="Paste an encrypted packet"
+              aria-label="Encrypted packet"
+            ></textarea>
+            <button id="read" hidden>Verify &amp; decrypt</button>
+          </article>
+          <article class="card">
+            <h2>
+              Packet inspector <button id="copy" disabled>Copy packet</button>
+            </h2>
+            <pre id="packet">Send a message to inspect the ciphertext.</pre>
+            <dl id="details"></dl>
+            <div class="row">
+              <button id="tamper" disabled>Simulate tampering</button
+              ><button id="replay" disabled>Replay packet</button>
+            </div>
+            <p id="result" role="status"></p>
+          </article>
+        </div>
+      </section>
+      <section hidden>
+        <h1>Classical lab</h1>
+        <p>
+          Educational ciphers only. See how a small key space exposes a message.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <h2>Cipher settings</h2>
+            <select id="cipher" aria-label="Classical cipher">
+              <option>Caesar</option>
+              <option>Vigenère</option>
+              <option>Hill</option>
+              <option>Polybius</option>
+              <option>Vigenère + Polybius</option>
+            </select>
+            <input id="key" value="3" aria-label="Cipher key" />
+            <p id="hint"></p>
+            <textarea id="plain" aria-label="Classical cipher input">
+ATTACK AT DAWN</textarea
+            >
+            <div class="row">
+              <button class="primary" id="encrypt">Encrypt</button
+              ><button id="decrypt">Decrypt</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Output <button id="reuse">Use as input</button></h2>
+            <pre id="output"></pre>
+            <details id="attack">
+              <summary>Try every Caesar shift</summary>
+              <pre id="shifts"></pre>
+            </details>
+          </article>
+        </div>
+      </section>
+      <section hidden>
+        <h1>Benchmarks</h1>
+        <p>
+          Compare key establishment and signed message delivery on this device.
+        </p>
+        <article class="card">
+          <h2>
+            Round-trip timings
+            <button class="primary" id="run">Run benchmark</button>
+          </h2>
+          <p>
+            Median of 15 trials per payload after one warm-up. Includes
+            encoding, key setup per message, AES-GCM, signature and
+            verification. Excludes identity generation and network time.
+          </p>
+          <div id="chart" aria-live="polite"></div>
+        </article>
+      </section>
+      <footer>
+        BCSE309L &nbsp; / &nbsp; Cryptography &amp; Network Security &nbsp; ·
+        &nbsp; Educational prototype. Use sample data.
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog"><button>Close</button></form>
+      <h2>SHA-256 fingerprints</h2>
+      <p>
+        Compare these values with your peer through a trusted channel. Keys are
+        temporary.
+      </p>
+      <pre id="prints"></pre>
+    </dialog>
+    <div id="notice" role="alert" hidden></div>
+  </body>
+</html>
