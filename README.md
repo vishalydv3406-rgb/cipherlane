@@ -6,7 +6,7 @@
 
 Open Live chat on the first device. Copy the invite privately to a second device and open it there. Keep both pages open. Compare the verification codes over a separate trusted channel before sending. A delivered label means the receiving client acknowledged the message. It does not show that a person read it. Start a new room if either page reloads.
 
-The GitHub Pages version uses MQTT over secure WebSockets through the [EMQX public test broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker). The invite contains a random 256-bit room key in the URL fragment. The topic uses a hash of the secret. AES-GCM wraps the public cards, signed challenges, messages and receipts before publication. Messages also use the signed CL1 envelope below. The first remote identity is pinned for this page session. Anyone holding the invite can attempt to join. The broker can observe metadata, delay or drop traffic. There is no guaranteed availability, offline queue or cross-session history. Use fictional data.
+The live app uses a dedicated [Railway WebSocket relay](https://cipherlane-relay-production.up.railway.app/) deployed from railway.ts as a Bun function. The function is deployed separately from Pages. Trial credits limit its lifetime. If unavailable, create a [shared relay room](https://vishalydv3406-rgb.github.io/cipherlane/chat.html?shared) and share its new invite. This optional fallback uses MQTT over secure WebSockets through the [EMQX public test broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker). The invite contains a random 256-bit room key in the URL fragment. The topic uses a hash of the secret. AES-GCM wraps the public cards, signed challenges, messages and receipts before publication. Messages also use the signed CL1 envelope below. The first remote identity is pinned for this page session. Anyone holding the invite can attempt to join. The broker can observe metadata, delay or drop traffic. There is no guaranteed availability, offline queue or cross-session history. Use fictional data.
 
 ## BCSE309L workbench
 
@@ -77,3 +77,4 @@ Use sample data only. This educational protocol has no independent audit, accoun
 - [Web Crypto key derivation](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey)
 - [AES-GCM parameters](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams)
 - [Web Crypto signatures](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/sign)
+

@@ -12,7 +12,8 @@ const $ = (id) => document.getElementById(id);
 const show = (id, value) => ($(id).textContent = value);
 const rand = (n) => crypto.getRandomValues(new Uint8Array(n));
 const un64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-const publicRelay = location.hostname.endsWith(".github.io");
+const pages = location.hostname.endsWith(".github.io");
+const publicRelay = pages && location.search === "?shared";
 const c = crypto.subtle;
 const status = (label, title) => {
   show("status", label);
@@ -141,7 +142,7 @@ function offline() {
 function socket() {
   const ws = new WebSocket(
     (location.protocol === "https:" ? "wss://" : "ws://") +
-      location.host +
+      (pages ? "cipherlane-relay-production.up.railway.app" : location.host) +
       "/room/" +
       topic,
   );
@@ -175,7 +176,7 @@ async function start() {
   $("invite").hidden = guest;
   $("invite").disabled = false;
   $("invite").onclick = async () => {
-    const link = location.origin + location.pathname + "#" + secret;
+    const link = location.origin + location.pathname + (publicRelay ? "?shared" : "") + "#" + secret;
     try {
       await navigator.clipboard.writeText(link);
       show("help", "Invite copied. Send it privately to one person.");

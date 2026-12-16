@@ -16,7 +16,7 @@ const files = new Set([
   "licenses.txt",
 ]);
 const server = http.createServer(async (req, res) => {
-  const file = req.url === "/" ? "index.html" : req.url.slice(1);
+  const file = req.url === "/" ? "index.html" : req.url.slice(1).split("?")[0];
   if (!files.has(file)) return res.writeHead(404).end();
   try {
     const data = await readFile(new URL("./docs/" + file, import.meta.url));
