@@ -1,5 +1,34 @@
 # Cipherlane
 
+**[Open live chat](https://vishalydv3406-rgb.github.io/cipherlane/chat.html)** · **[Explore 45 BCSE309L experiments](https://vishalydv3406-rgb.github.io/cipherlane/labs.html)**
+
+## Chat from two devices
+
+Open Live chat on the first device. Copy the invite privately to a second device and open it there. Keep both pages open. Compare the verification codes over a separate trusted channel before sending. A delivered label means the receiving client acknowledged the message. It does not show that a person read it. Start a new room if either page reloads.
+
+The GitHub Pages version uses MQTT over secure WebSockets through the [EMQX public test broker](https://www.emqx.com/en/mqtt/public-mqtt5-broker). The invite contains a random 256-bit room key in the URL fragment. The topic uses a hash of the secret. AES-GCM wraps the public cards, signed challenges, messages and receipts before publication. Messages also use the signed CL1 envelope below. The first remote identity is pinned for this page session. Anyone holding the invite can attempt to join. The broker can observe metadata, delay or drop traffic. There is no guaranteed availability, offline queue or cross-session history. Use fictional data.
+
+## BCSE309L workbench
+
+| Module | Labs | Examples |
+|---|---:|---|
+| [1 · Number theory](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-1) | 8 | Euclid, inverse, primality, Fermat, Euler, CRT, discrete logs, GF(2⁸) |
+| [2 · Symmetric](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-9) | 6 | Random bytes, AES modes, DES, IDEA arithmetic, RC4 |
+| [3 · Public keys](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-15) | 7 | RSA, DH substitution, curve arithmetic, ElGamal, homomorphism, Shamir |
+| [4 · Hashes](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-22) | 5 | Digest comparison, avalanche, birthday probability, truncated collision, HMAC |
+| [5 · Authentication](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-27) | 6 | ECDSA, RSA-PSS, ElGamal, challenge, Kerberos and certificate models |
+| [6 · Networks](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-33) | 4 | TLS handshake and transcript, ESP encapsulation and replay window |
+| [7 · System security](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-37) | 7 | Email envelopes, SET digest, PBKDF2, cookies, firewall, detection, access control |
+| [8 · Contemporary](https://vishalydv3406-rgb.github.io/cipherlane/labs.html#lab-44) | 2 | ML-KEM-768 and Merkle commitments |
+
+Models illustrate decisions and packet layouts. They do not implement complete infrastructure such as a certificate authority, Kerberos server or IPsec endpoint. Legacy CryptoJS examples run only in the workbench. The chat never uses these teaching ciphers.
+
+### Dedicated WebSocket deployment
+
+The included Node server serves both the browser app and room sockets. Use a single instance behind HTTPS with an injected PORT, preserved Host and WebSocket upgrades. A Render blueprint is included in render.yaml. On that deployment open /chat.html on the service host. It connects directly to the same host. Rooms are in memory, with two sockets per room and no persistent storage. Public hosting needs additional abuse controls before production use.
+
+Edit src/chat.js or src/labs.js and the imported modules, then run `npm run build` to regenerate the browser bundles and licenses before committing. The static files in docs are ready to serve.
+
 [Launch the live lab](https://vishalydv3406-rgb.github.io/cipherlane/) · BCSE309L Cryptography and Network Security
 
 A browser lab for tracing a signed message from plaintext to ciphertext and back. Compare two key establishment approaches, test packet rejection, and explore classical ciphers. This is an original implementation inspired by the [Vigenère and Polybius project idea](https://github.com/Vatshayan/Final-Year-College-Project).
@@ -40,6 +69,10 @@ The signed header contains version, mode, sender and recipient IDs, a random 128
 Use sample data only. This educational protocol has no independent audit, account authentication, forward secrecy within a session, persistent replay protection, or protection from a compromised page. Anyone able to substitute both cards could impersonate peers unless you independently compare fingerprints. Metadata and message length remain visible. Refreshing discards keys and replay history. Classical algorithms never protect channel traffic.
 
 ## References
+
+- [NIST FIPS 203 · ML-KEM](https://csrc.nist.gov/pubs/fips/203/final)
+- [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html) and [IPsec ESP](https://www.rfc-editor.org/rfc/rfc4303)
+- [OpenPGP](https://www.rfc-editor.org/rfc/rfc9580) and [S/MIME](https://www.rfc-editor.org/rfc/rfc8551)
 
 - [Web Crypto key derivation](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey)
 - [AES-GCM parameters](https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams)

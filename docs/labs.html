@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';connect-src 'self' ws://127.0.0.1:8787 wss://broker.emqx.io:8084;object-src 'none';base-uri 'none'"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Cipherlane · BCSE309L labs</title>
+    <script type="module" src="labs.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./">Cipherlane</a>
+        <nav>
+          <a href="./">Secure channel</a><a href="chat.html">Live chat</a
+          ><a href="labs.html">BCSE309L labs</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section>
+        <h1>Cryptography workbench</h1>
+        <p id="intro"></p>
+        <div id="modules" class="modules"></div>
+        <div class="grid">
+          <article class="card">
+            <h2 id="module"></h2>
+            <select id="choices" aria-label="Experiment"></select>
+            <p id="description"></p>
+            <form id="experiment"></form>
+          </article>
+          <article class="card">
+            <h2>Results <span id="kind" class="badge"></span></h2>
+            <pre id="answer" aria-live="polite"></pre>
+            <p id="lesson"></p>
+            <div class="divider"></div>
+            <button id="next">Next experiment →</button>
+          </article>
+        </div>
+      </section>
+      <footer>
+        BCSE309L · All calculations run locally. Use sample data only.
+        <a href="licenses.txt">Licenses</a>
+      </footer>
+    </main>
+  </body>
+</html>

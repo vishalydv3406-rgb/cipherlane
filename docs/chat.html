@@ -1,27 +1,94 @@
-<!doctype html><html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self';connect-src 'self' ws://127.0.0.1:8787 wss://broker.emqx.io:8084;object-src 'none';base-uri 'none'">
-<link rel="stylesheet" href="style.css"><title>Cipherlane · Private room</title><script type="module" src="chat.js"></script></head>
-<body><header><div class="wrap bar"><a class="logo" href="./">Cipherlane</a>
-<nav><a href="./">Secure channel</a><a href="chat.html">Live chat</a></nav></div></header>
-<main class="wrap"><section>
-<div class="heading"><h1>Live chat</h1><a href="chat.html">New room</a></div>
-<div class="hero"><div><small id="status">STARTING</small><h2 id="title">One-to-one room</h2><p id="help">Keep both windows open. Refreshing changes your keys.</p></div>
-<button id="invite" disabled>Copy invite link</button></div>
-<div class="grid chat">
-<article class="card">
-<h2>Conversation <span class="badge">AES-256-GCM</span></h2>
-<div id="history" role="log" aria-live="polite"><p id="empty">Verified messages will appear here.</p></div>
-<form id="compose"><textarea id="text" aria-label="Your message" placeholder="Write a message…" maxlength="4000" required></textarea>
-<div class="row"><select id="protocol" aria-label="Key establishment"><option value="ECDH">ECDH · P-256</option><option value="RSA">RSA-OAEP</option></select>
-<button id="send" class="primary" disabled>Send →</button></div></form><p id="feedback" role="status"></p>
-</article>
-<aside class="card"><h2>Verify your peer</h2><p>Compare this code by voice before chatting. It should match on both devices.</p>
-<pre id="code">Waiting for a peer…</pre>
-<details><summary>Identity fingerprints</summary><pre id="fingerprints"></pre></details>
-<div class="divider"></div><h2>Session privacy</h2><p id="privacy"></p>
-<p>Anyone with the invite can try to pair. Share it privately with one person. Messages stay in page memory. Start a new room if a participant reloads.</p>
-<details><summary>Last signed packet</summary><pre id="wire">No packets yet.</pre></details>
-</aside></div></section><footer>BCSE309L · Educational demo · Use sample messages</footer></main></body></html>
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';connect-src 'self' ws://127.0.0.1:8787 wss://broker.emqx.io:8084;object-src 'none';base-uri 'none'"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Cipherlane · Private room</title>
+    <script type="module" src="chat.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="./">Cipherlane</a>
+        <nav>
+          <a href="./">Secure channel</a><a href="chat.html">Live chat</a
+          ><a href="labs.html">BCSE309L labs</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section>
+        <div class="heading">
+          <h1>Live chat</h1>
+          <a href="chat.html">New room</a>
+        </div>
+        <div class="hero">
+          <div>
+            <small id="status">STARTING</small>
+            <h2 id="title">One-to-one room</h2>
+            <p id="help">
+              Keep both windows open. Refreshing changes your keys.
+            </p>
+          </div>
+          <button id="invite" disabled>Copy invite link</button>
+        </div>
+        <div class="grid chat">
+          <article class="card">
+            <h2>Conversation <span class="badge">AES-256-GCM</span></h2>
+            <div id="history" role="log" aria-live="polite">
+              <p id="empty">Verified messages will appear here.</p>
+            </div>
+            <form id="compose">
+              <textarea
+                id="text"
+                aria-label="Your message"
+                placeholder="Write a message…"
+                maxlength="4000"
+                required
+              ></textarea>
+              <div class="row">
+                <select id="protocol" aria-label="Key establishment">
+                  <option value="ECDH">ECDH · P-256</option>
+                  <option value="RSA">RSA-OAEP</option>
+                </select>
+                <button id="send" class="primary" disabled>Send →</button>
+              </div>
+            </form>
+            <p id="feedback" role="status"></p>
+          </article>
+          <aside class="card">
+            <h2>Verify your peer</h2>
+            <p>
+              Compare this code by voice before chatting. It should match on
+              both devices.
+            </p>
+            <pre id="code">Waiting for a peer…</pre>
+            <details>
+              <summary>Identity fingerprints</summary>
+              <pre id="fingerprints"></pre>
+            </details>
+            <div class="divider"></div>
+            <h2>Session privacy</h2>
+            <p id="privacy"></p>
+            <p>
+              Anyone with the invite can try to pair. Share it privately with
+              one person. Messages stay in page memory. Start a new room if a
+              participant reloads.
+            </p>
+            <details>
+              <summary>Last signed packet</summary>
+              <pre id="wire">No packets yet.</pre>
+            </details>
+          </aside>
+        </div>
+      </section>
+      <footer>BCSE309L · Educational demo · Use sample messages</footer>
+    </main>
+  </body>
+</html>
